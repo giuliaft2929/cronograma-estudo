@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cronograma de Estudos</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #eaeaea;
+}
+header {
+  text-align: center;
+  padding: 15px;
+  background: #1f1f1f;
+  font-size: 22px;
+  font-weight: bold;
+}
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #1f1f1f;
+}
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 16px;
+}
+.tabs button.active {
+  color: #fff;
+  border-bottom: 3px solid #4caf50;
+}
+.content {
+  padding: 15px;
+}
+.materia {
+  margin-bottom: 20px;
+}
+.materia h3 {
+  margin-bottom: 8px;
+}
+.canais a {
+  display: inline-block;
+  margin: 5px 5px 0 0;
+  padding: 8px 12px;
+  background: #2a2a2a;
+  color: #4caf50;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.canais a:hover {
+  background: #4caf50;
+  color: #000;
+}
+</style>
+</head>
+<body>
+
+<header>📚 Cronograma de Estudos</header>
+
+<div class="tabs">
+  <button class="active" onclick="showDay('seg')">SEG</button>
+  <button onclick="showDay('ter')">TER</button>
+  <button onclick="showDay('qua')">QUA</button>
+  <button onclick="showDay('qui')">QUI</button>
+  <button onclick="showDay('sex')">SEX</button>
+  <button onclick="showDay('sab')">SÁB</button>
+  <button onclick="showDay('dom')">DOM</button>
+</div>
+
+<div class="content">
+
+<div id="seg" class="day">
+  <div class="materia">
+    <h3>Matemática</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@professorheraldo" target="_blank">Professor Heraldo</a>
+      <a href="https://www.youtube.com/@giscomgiz" target="_blank">Gis com Giz</a>
+    </div>
+  </div>
+  <div class="materia">
+    <h3>Física</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@boaro" target="_blank">Boaro</a>
+    </div>
+  </div>
+</div>
+
+<div id="ter" class="day" style="display:none">
+  <div class="materia">
+    <h3>Química</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@quimicadomonstro" target="_blank">Química do Monstro</a>
+    </div>
+  </div>
+</div>
+
+<div id="qua" class="day" style="display:none">
+  <div class="materia">
+    <h3>Biologia</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@samuelcunha" target="_blank">Samuel Cunha</a>
+    </div>
+  </div>
+</div>
+
+<div id="qui" class="day" style="display:none">
+  <div class="materia">
+    <h3>Geografia</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@geobrasil" target="_blank">GeoBrasil</a>
+    </div>
+  </div>
+</div>
+
+<div id="sex" class="day" style="display:none">
+  <div class="materia">
+    <h3>História</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@deboraaladim" target="_blank">Débora Aladim</a>
+    </div>
+  </div>
+</div>
+
+<div id="sab" class="day" style="display:none">
+  <div class="materia">
+    <h3>Português / Literatura</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@professorapamba" target="_blank">Professora Pamba</a>
+      <a href="https://www.youtube.com/@professornoslen" target="_blank">Professor Noslen</a>
+    </div>
+  </div>
+</div>
+
+<div id="dom" class="day" style="display:none">
+  <div class="materia">
+    <h3>Redação</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@lumaeponto" target="_blank">Luma e Ponto</a>
+      <a href="https://www.youtube.com/@fernandapessoa" target="_blank">Fernanda Pessoa</a>
+    </div>
+  </div>
+  <div class="materia">
+    <h3>Filosofia</h3>
+    <div class="canais">
+      <a href="https://www.youtube.com/@parabolica" target="_blank">Parabólica</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showDay(day) {
+  document.querySelectorAll('.day').forEach(d => d.style.display = 'none');
+  document.getElementById(day).style.display = 'block';
+
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
